@@ -98,7 +98,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .pv-note{font-size:13px;color:var(--text-muted);margin-bottom:22px}
 .pv-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .pv-img{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--border)}
-.pv-iframe{width:100%;height:60vh;border:none;border-radius:12px;background:#fff}
+.pv-embed{width:100%;height:60vh;border:none;border-radius:12px;background:#fff}
 .pv-text{white-space:pre-wrap;text-align:left;max-height:55vh;overflow:auto;background:#ffffff;padding:16px;border-radius:10px;font-size:13px;border:1px solid var(--border);color:var(--text)}
 .pin-screen{position:fixed;inset:0;background:var(--bg);z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .pin-screen.hidden{display:none}
@@ -418,14 +418,48 @@ function resetUploadForm(){selectedFiles=[];['docName','docYear','docPeriod','do
 async function deleteDoc(id){if(!confirm('Hapus dokumen ini?'))return;await storeDel('documents',id);documents=documents.filter(d=>d.id!==id);showToast('🗑️ Dokumen dihapus','success');renderAll()}
 async function toggleFav(id){const d=documents.find(x=>x.id===id);if(d){d.favorite=!d.favorite;await storePut('documents',d);renderAll()}}
 
-/* ================= 👁️ LIHAT (PREVIEW) ================= */
-function openFile(id){const d=documents.find(x=>x.id===id);if(!d){showToast('❌ Dokumen tidak ditemukan!','error');return}document.getElementById('pvTitle').textContent=d.name;document.getElementById('pvMeta').textContent=[d.category,d.period,formatSize(d.fileSize)].filter(Boolean).join(' • ');const body=document.getElementById('pvBody');body.innerHTML='';const ext=(d.fileName||'').split('.').pop().toLowerCase();const isImg=['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext);const isPdf=ext==='pdf';const isTxt=['txt','csv','md','json'].includes(ext);if(isImg){body.innerHTML=`<img class="pv-img" src="${d.fileData}" alt="">`}else if(isPdf){body.innerHTML=`<iframe class="pv-iframe" src="${d.fileData}"></iframe>`}else if(isTxt){let txt='';try{txt=atob(d.fileData.split(',')[1])}catch(e){txt='(isi file tidak dapat dibaca)'}body.innerHTML=`<div class="pv-text">${escapeHtml(txt)}</div>`}else{body.innerHTML=`<div class="pv-badge">${escapeHtml(ext||'FILE')}</div><p class="pv-msg">Pratinjau langsung tidak tersedia untuk format .${escapeHtml(ext)}</p><p class="pv-note">File tersimpan aman di brankas lokal. Silakan gunakan tombol Simpan di bawah.</p>`}const actions=document.createElement('div');actions.className='pv-actions';const sh=document.createElement('button');sh.className='btn btn-primary';sh.innerHTML='💾 Simpan / Bagikan';sh.onclick=()=>handleSaveFile(id);actions.appendChild(sh);body.appendChild(actions);openModal('previewModal')}
+/* ================= 👁️ LIHAT (PREVIEW) - DIPERBAIKI UNTUK APK ================= */
+function openFile(id){
+  const d=documents.find(x=>x.id===id);
+  if(!d){showToast('❌ Dokumen tidak ditemukan!','error');return}
+  document.getElementById('pvTitle').textContent=d.name;
+  document.getElementById('pvMeta').textContent=[d.category,d.period,formatSize(d.fileSize)].filter(Boolean).join(' • ');
+  const body=document.getElementById('pvBody');body.innerHTML='';
+  const ext=(d.fileName||'').split('.').pop().toLowerCase();
+  const isImg=['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext);
+  const isPdf=ext==='pdf';
+  const isTxt=['txt','csv','md','json'].includes(ext);
+  
+  if(isImg){
+    body.innerHTML=`<img class="pv-img" src="${d.fileData}" alt="">`;
+  } else if(isPdf){
+    // Untuk APK: tampilkan pesan + tombol, jangan pakai iframe (blob URL tidak didukung)
+    body.innerHTML=`<div class="pv-badge">PDF</div>
+      <p class="pv-msg">Preview PDF tidak tersedia di mode APK</p>
+      <p class="pv-note">Gunakan tombol di bawah untuk membuka file di aplikasi PDF reader (Adobe Reader, WPS Office, dll)</p>`;
+  } else if(isTxt){
+    let txt='';try{txt=atob(d.fileData.split(',')[1])}catch(e){txt='(isi file tidak dapat dibaca)'}
+    body.innerHTML=`<div class="pv-text">${escapeHtml(txt)}</div>`;
+  } else {
+    body.innerHTML=`<div class="pv-badge">${escapeHtml(ext||'FILE')}</div>
+      <p class="pv-msg">Pratinjau tidak tersedia untuk format .${escapeHtml(ext)}</p>
+      <p class="pv-note">Gunakan tombol di bawah untuk membuka file di aplikasi terkait</p>`;
+  }
+  
+  const actions=document.createElement('div');actions.className='pv-actions';
+  const sh=document.createElement('button');sh.className='btn btn-primary';sh.innerHTML='📤 Bagikan / Simpan';sh.onclick=()=>handleSaveFile(id);
+  actions.appendChild(sh);
+  body.appendChild(actions);
+  openModal('previewModal');
+}
 
 /* ================= 💾 FUNGSI SIMPAN KHUSUS APK/PWA (ANTI GAGAL) ================= */
 async function handleSaveFile(id){
   const d=documents.find(x=>x.id===id);
   if(!d||!d.fileData){showToast('❌ File tidak ditemukan!','error');return}
+  
   // METODE 1: Web Share API (Paling Aman untuk APK/PWA Android)
+  // Memunculkan menu Share Android -> User bisa pilih "Simpan ke File" / Drive / WA
   try{
     const blob=dataURLtoBlob(d.fileData);
     const file=new File([blob],d.fileName||d.name,{type:d.fileType||'application/octet-stream'});
@@ -434,13 +468,31 @@ async function handleSaveFile(id){
       showToast('✅ Berhasil! Pilih "Simpan ke File" atau "Drive" di menu yang muncul.','success');
       return;
     }
-  }catch(err){if(err.name==='AbortError')return;console.warn('Share API gagal, mencoba metode alternatif...',err)}
-  // METODE 2: Buka di Window Baru (Data URI) - untuk membuka di aplikasi eksternal
+  }catch(err){
+    if(err.name==='AbortError')return; // User membatalkan share
+    console.warn('Share API gagal, mencoba metode alternatif...',err);
+  }
+  
+  // METODE 2: Tampilkan instruksi manual jika Share API tidak tersedia
+  showToast('⚠️ Share tidak tersedia. Silakan buka file di aplikasi lain untuk menyimpan.','warn');
+  
+  // METODE 3: Coba buka dengan aplikasi eksternal (tanpa window.open yang bermasalah)
   try{
-    const newWin=window.open(d.fileData,'_blank');
-    if(newWin){showToast('📂 File dibuka di aplikasi lain. Silakan simpan dari menu aplikasi tersebut.','success')}
-    else{showToast('⚠️ Pop-up diblokir. Izinkan pop-up untuk situs ini di pengaturan.','warn')}
-  }catch(err){showToast('❌ Gagal menyimpan file.','error')}
+    const blob=dataURLtoBlob(d.fileData);
+    const url=URL.createObjectURL(blob);
+    // Gunakan location.href untuk membuka di aplikasi eksternal (lebih kompatibel dengan APK)
+    setTimeout(()=>{
+      const a=document.createElement('a');
+      a.href=url;
+      a.target='_blank';
+      a.rel='noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url)},5000);
+    },100);
+  }catch(err){
+    console.error('Gagal membuka file:',err);
+  }
 }
 
 function editDoc(id){const d=documents.find(x=>x.id===id);if(!d)return;populateFolderSelects();populateCategorySelects();document.getElementById('editDocId').value=id;document.getElementById('editName').value=d.name;document.getElementById('editFolder').value=d.folderId||'';document.getElementById('editCategory').value=d.category||'';document.getElementById('editYear').value=d.year||'';document.getElementById('editPeriod').value=d.period||'';document.getElementById('editExpiry').value=d.expiry||'';openModal('editModal')}
@@ -470,6 +522,35 @@ function openModal(id){document.getElementById(id).classList.add('show');if(id!=
 function closeModal(id){document.getElementById(id).classList.remove('show');if(id==='addFolderModal')resetFolderBtn()}
 function populateFolderSelects(){['docFolder','massFolder','editFolder','filterFolder'].forEach(sid=>{const el=document.getElementById(sid);if(!el)return;const cur=el.value;const isF=sid==='filterFolder';el.innerHTML=`<option value="">${isF?'Semua Folder':'Tanpa Folder'}</option>`+folders.map(f=>`<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join('');if(cur)el.value=cur})}
 function populateCategorySelects(){['docCategory','massCategory','editCategory'].forEach(sid=>{const el=document.getElementById(sid);if(!el)return;const cur=el.value;el.innerHTML='<option value="">Pilih Kategori...</option>'+categories.map(c=>`<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');if(cur)el.value=cur})}
+
+/* ================= BACK BUTTON HANDLER (Mencegah dialog "Exit Application") ================= */
+let lastBackPress=0;
+document.addEventListener('backbutton',function(e){
+  e.preventDefault();
+  const now=Date.now();
+  if(now-lastBackPress<2000){
+    // Double tap back = exit
+    navigator.app.exitApp();
+  }else{
+    lastBackPress=now;
+    // Tutup modal/sidebar jika terbuka
+    const openModal=document.querySelector('.modal-overlay.show');
+    if(openModal){
+      openModal.classList.remove('show');
+      return;
+    }
+    if(document.getElementById('sidebar').classList.contains('open')){
+      closeSidebar();
+      return;
+    }
+    // Kembali ke dashboard
+    if(document.getElementById('page-dashboard').classList.contains('active')){
+      showToast('Tekan sekali lagi untuk keluar','warn');
+    }else{
+      switchPage('dashboard');
+    }
+  }
+},false);
 
 /* ================= INIT ================= */
 async function init(){try{await openIDB();storeMode='idb'}catch(e){storeMode='ls';try{safeKV.setItem('_t','1');safeKV.removeItem('_t')}catch(e2){storeMode='mem'}}updateModeLabel();documents=await storeAll('documents');folders=await storeAll('folders');categories=await storeAll('categories');if(categories.length===0){const defs=[{name:'Administrasi',color:'#0d6efd'},{name:'Sertifikat',color:'#198754'},{name:'Keuangan',color:'#ffc107'},{name:'Pribadi',color:'#6f42c1'},{name:'Penting',color:'#dc3545'}];for(const c of defs){const id=await storePut('categories',c);c.id=id;categories.push(c)}}initPin();renderAll()}
