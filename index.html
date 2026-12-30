@@ -135,7 +135,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .pin-btn.action { font-size:15px; background:transparent; border:none; box-shadow:none; color:var(--text-muted); }
 .sidebar-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.3); z-index:999; display:none; }
 .sidebar-overlay.show { display:block; }
-.toast-container { position:fixed; bottom:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
+.toast-container { position:fixed; bottom:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:8px; left:16px; align-items:flex-end; }
 .toast { padding:14px 20px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--text); font-size:14px; box-shadow:0 4px 20px rgba(0,0,0,0.15); animation:slideIn .3s ease; max-width:350px; }
 .toast.success { border-left:4px solid var(--success); }
 .toast.error { border-left:4px solid var(--danger); }
@@ -372,6 +372,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+/* ================= STORAGE LAYER ================= */
 let db = null, storeMode = 'idb';
 const memData = { documents: [], folders: [], categories: [] };
 const memSeq = { documents: 0, folders: 0, categories: 0 };
@@ -430,9 +431,11 @@ function updateModeLabel(){
   el.style.color = storeMode==='idb' ? 'var(--success)' : 'var(--warning)';
 }
 
+/* ================= STATE ================= */
 let documents=[], folders=[], categories=[];
 let currentView='table', currentFolderFilter='', locked=true, autoLockTimer=null, pinInput='', selectedFiles=[];
 
+/* ================= PIN & LOCK ================= */
 function initPin(){ if(!safeKV.getItem('arsipa_pin')) safeKV.setItem('arsipa_pin','1234'); showPinScreen(); }
 function showPinScreen(){ locked=true; document.getElementById('pinScreen').classList.remove('hidden'); pinInput=''; updatePinDots(); }
 function updatePinDots(){ const d=document.getElementById('pinDots'); d.innerHTML=''; for(let i=0;i<4;i++){ const dot=document.createElement('div'); dot.className='pin-dot'+(i<pinInput.length?' filled':''); d.appendChild(dot);} }
@@ -453,6 +456,7 @@ function startAutoLock(){ clearTimeout(autoLockTimer); autoLockTimer=setTimeout(
 document.addEventListener('click',()=>{ if(!locked) startAutoLock(); });
 document.getElementById('pinPad').addEventListener('click',(e)=>{ const b=e.target.closest('.pin-btn'); if(b) handlePinInput(b.dataset.num); });
 
+/* ================= NAVIGATION ================= */
 function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('show'); }
 function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
 function switchPage(page){
@@ -466,6 +470,7 @@ function switchPage(page){
   closeSidebar(); renderAll();
 }
 
+/* ================= RENDER ================= */
 function renderAll(){ renderStats(); renderFolders(); renderDocuments(); renderFavorites(); renderSidebarCategories(); updateStorage(); populateFolderSelects(); populateCategorySelects(); }
 function renderStats(){
   document.getElementById('statDocs').textContent=documents.length;
@@ -562,6 +567,7 @@ function renderSidebarCategories(){
 }
 function setView(v){ currentView=v; document.querySelectorAll('.view-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); renderDocuments(); }
 
+/* ================= FOLDER ================= */
 async function addFolder(){
   const name=document.getElementById('folderName').value.trim();
   if(!name){ showToast('Nama folder tidak boleh kosong!','error'); return; }
@@ -596,6 +602,7 @@ function editFolder(id){
   openModal('addFolderModal');
 }
 
+/* ================= UPLOAD & SIMPAN ================= */
 function handleFileSelect(ev){
   const files=Array.from(ev.target.files||[]);
   ev.target.value='';
@@ -666,6 +673,7 @@ function resetUploadForm(){
 async function deleteDoc(id){ if(!confirm('Hapus dokumen ini?')) return; await storeDel('documents',id); documents=documents.filter(d=>d.id!==id); showToast('🗑️ Dokumen dihapus','success'); renderAll(); }
 async function toggleFav(id){ const d=documents.find(x=>x.id===id); if(d){ d.favorite=!d.favorite; await storePut('documents',d); renderAll(); } }
 
+/* ================= 👁️ LIHAT (PREVIEW) ================= */
 function openFile(id){
   const d=documents.find(x=>x.id===id);
   if(!d){ showToast('❌ Dokumen tidak ditemukan!','error'); return; }
@@ -686,22 +694,24 @@ function openFile(id){
   } else {
     body.innerHTML=`<div class="pv-badge">${escapeHtml(ext||'FILE')}</div>
       <p class="pv-msg">Pratinjau langsung tidak tersedia untuk format .${escapeHtml(ext)}</p>
-      <p class="pv-note">File tersimpan aman di brankas lokal. Silakan bagikan atau unduh untuk membukanya.</p>`;
+      <p class="pv-note">File tersimpan aman di brankas lokal. Silakan bagikan atau buka untuk membukanya.</p>`;
   }
   const actions=document.createElement('div'); actions.className='pv-actions';
   const sh=document.createElement('button'); sh.className='btn btn-primary'; sh.innerHTML='📤 Bagikan / Simpan'; sh.onclick=()=>shareFile(id);
   actions.appendChild(sh);
-  const dl=document.createElement('button'); dl.className='btn btn-secondary'; dl.innerHTML='⬇️ Unduh Saja'; dl.onclick=()=>downloadFile(id);
-  actions.appendChild(dl);
-  if(isImg||isPdf){
-    const op=document.createElement('button'); op.className='btn btn-secondary'; op.innerHTML='🔗 Buka di Tab Baru';
-    op.onclick=()=>{ const w=window.open(d.fileData,'_blank'); if(!w) showToast('⚠️ Tab baru diblokir. Gunakan Bagikan.','warn'); };
-    actions.appendChild(op);
-  }
+  const op=document.createElement('button'); op.className='btn btn-secondary'; op.innerHTML='🌐 Buka di Browser';
+  op.onclick=()=>openInBrowser(d);
+  actions.appendChild(op);
   body.appendChild(actions);
   openModal('previewModal');
 }
 
+/* ================= 🔧 DETEKSI MODE PWA ================= */
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+
+/* ================= 📤 BAGIKAN / SIMPAN (WEB SHARE API) ================= */
 async function shareFile(id){
   const d=documents.find(x=>x.id===id);
   if(!d||!d.fileData){ showToast('❌ File tidak ditemukan!','error'); return; }
@@ -709,29 +719,50 @@ async function shareFile(id){
     const blob=dataURLtoBlob(d.fileData);
     const file=new File([blob], d.fileName||d.name, {type: d.fileType||'application/octet-stream'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file], title: d.name, text: 'Arsipa: '+d.name});
-      showToast('📤 File dibagikan. Pilih "Simpan ke Files" / Drive','success');
-    } else {
-      showToast('⚠️ Share tidak didukung. Menggunakan unduhan biasa...','warn');
-      downloadFile(id);
+      await navigator.share({files:[file], title:d.name, text:'Arsipa: '+d.name});
+      showToast('📤 Berhasil! Pilih "Simpan ke File" / Drive / WA','success');
+      return;
     }
+    openInBrowser(d);
   }catch(err){
-    if(err.name!=='AbortError') showToast('❌ Gagal: '+err.message,'error');
+    if(err.name==='AbortError') return;
+    openInBrowser(d);
   }
 }
 
+/* ================= ⬇️ UNDUH (OTOMATIS MENYESUAIKAN MODE) ================= */
 function downloadFile(id){
   const d=documents.find(x=>x.id===id);
   if(!d||!d.fileData){ showToast('❌ File tidak ditemukan!','error'); return; }
+  if(!isStandalone()){
+    try{
+      const blob=dataURLtoBlob(d.fileData);
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url; a.download=d.fileName||d.name; a.rel='noopener';
+      document.body.appendChild(a); a.click();
+      setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); },3000);
+      showToast('⬇️ File diunduh. Cek chrome://downloads','success');
+    }catch(e){ showToast('❌ Gagal: '+e.message,'error'); }
+  } else {
+    // PWA standalone: <a download> diblokir Android → pakai Share Sheet
+    shareFile(id);
+  }
+}
+
+/* ================= 🌐 BUKA DI TAB BROWSER (Custom Tab) ================= */
+function openInBrowser(d){
   try{
     const blob=dataURLtoBlob(d.fileData);
     const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url; a.download=d.fileName||d.name; a.rel='noopener';
-    document.body.appendChild(a); a.click();
-    setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); },3000);
-    showToast('⬇️ File diunduh. Cek chrome://downloads','success');
-  }catch(e){ showToast('❌ Gagal mengunduh: '+e.message,'error'); }
+    const w=window.open(url,'_blank');
+    if(w){
+      showToast('🌐 File dibuka di tab browser. Tap ⋮ → "Download" untuk menyimpan ke HP.','success');
+    } else {
+      showToast('❌ Tab diblokir. Izinkan pop-up untuk situs ini di pengaturan Chrome.','error');
+    }
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+  }catch(e){ showToast('❌ Gagal membuka: '+e.message,'error'); }
 }
 
 function editDoc(id){
@@ -759,6 +790,7 @@ async function updateDocument(){
   showToast('✏️ Dokumen diperbarui!','success'); renderAll();
 }
 
+/* ================= KATEGORI ================= */
 async function addCategory(){
   const name=document.getElementById('catName').value.trim();
   if(!name){ showToast('Nama kategori tidak boleh kosong!','error'); return; }
@@ -770,11 +802,19 @@ async function addCategory(){
 }
 function filterByCategory(name){ document.getElementById('searchInput').value=name; switchPage('documents'); document.getElementById('searchInput').value=name; renderDocuments(); }
 
+/* ================= BACKUP ================= */
 async function exportData(){
   showToast('📦 Mempersiapkan backup...','success');
   const data={ version:2, exportedAt:new Date().toISOString(), folders, categories,
     documents:documents.map(d=>({ id:d.id,name:d.name,fileName:d.fileName,fileType:d.fileType,fileSize:d.fileSize,fileData:d.fileData,folderId:d.folderId,category:d.category,year:d.year,period:d.period,expiry:d.expiry,favorite:d.favorite,uploadedAt:d.uploadedAt })) };
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  if(isStandalone()){
+    const file=new File([blob], `arsipa-backup-${new Date().toISOString().slice(0,10)}.json`, {type:'application/json'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'Backup Arsipa'}).then(()=>showToast('✅ Backup dibagikan. Pilih "Simpan ke File"','success')).catch(()=>{});
+      return;
+    }
+  }
   const url=URL.createObjectURL(blob); const a=document.createElement('a');
   a.href=url; a.download=`arsipa-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
   URL.revokeObjectURL(url); showToast('✅ Backup berhasil diunduh!','success');
@@ -806,6 +846,7 @@ async function changePin(){
   showToast('🔑 PIN berhasil diubah!','success');
 }
 
+/* ================= UTIL ================= */
 function formatSize(b){ if(!b) return '0 KB'; const mb=b/(1024*1024); if(mb<1) return (b/1024).toFixed(0)+' KB'; if(mb<1024) return mb.toFixed(1)+' MB'; return (mb/1024).toFixed(2)+' GB'; }
 function updateStorage(){ const t=documents.reduce((s,d)=>s+(d.fileSize||0),0); const max=15*1024*1024*1024; document.getElementById('storageFill').style.width=Math.min(t/max*100,100)+'%'; document.getElementById('storageText').textContent=formatSize(t)+' / 15 GB'; }
 function getFolderName(id){ if(!id) return '—'; const f=folders.find(x=>x.id===id); return f?f.name:'—'; }
@@ -813,7 +854,7 @@ function getCatColor(n){ const c=categories.find(x=>x.name===n); return c?c.colo
 function getFileIcon(fn){ if(!fn) return '📄'; const e=fn.split('.').pop().toLowerCase(); const m={pdf:'📕',doc:'📘',docx:'📘',xls:'📗',xlsx:'📗',ppt:'📙',pptx:'📙',jpg:'🖼️',jpeg:'🖼️',png:'🖼️',gif:'🖼️',txt:'📃',zip:'📦',mp4:'🎬',mp3:'🎵'}; return m[e]||'📄'; }
 function escapeHtml(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function dataURLtoBlob(u){ const a=u.split(','),m=(a[0].match(/:(.*?);/)||[,'application/octet-stream'])[1],b=atob(a[1]); let n=b.length; const u8=new Uint8Array(n); while(n--) u8[n]=b.charCodeAt(n); return new Blob([u8],{type:m}); }
-function showToast(msg,type='success'){ const t=document.createElement('div'); t.className='toast '+type; t.innerHTML=msg; document.getElementById('toastContainer').appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300); },3500); }
+function showToast(msg,type='success'){ const t=document.createElement('div'); t.className='toast '+type; t.innerHTML=msg; document.getElementById('toastContainer').appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300); },4000); }
 function openModal(id){ document.getElementById(id).classList.add('show'); if(id!=='previewModal'){ populateFolderSelects(); populateCategorySelects(); } }
 function closeModal(id){ document.getElementById(id).classList.remove('show'); if(id==='addFolderModal') resetFolderBtn(); }
 function populateFolderSelects(){
@@ -831,6 +872,7 @@ function populateCategorySelects(){
   });
 }
 
+/* ================= INIT ================= */
 async function init(){
   try { await openIDB(); storeMode='idb'; }
   catch(e){ storeMode='ls'; try { safeKV.setItem('_t','1'); safeKV.removeItem('_t'); } catch(e2){ storeMode='mem'; } }
