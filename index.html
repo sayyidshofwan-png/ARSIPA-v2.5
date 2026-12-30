@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f4f6f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arsipa">
+<title>Arsipa — Penyimpanan Dokumen Penting</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkZWUyZTYiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjcyIiByeD0iMjgiIHJ5PSI4IiBmaWxsPSIjZjhmOWZhIiBzdHJva2U9IiNkZWUyZTYiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI2MCIgcng9IjI4IiByeT0iOCIgZmlsbD0iI2Y4ZjlmYSIgc3Ryb2tlPSIjZGVlMmU2Ii8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSIyOCIgcnk9IjgiIGZpbGw9IiNmOGY5ZmEiIHN0cm9rZT0iI2RlZTJlNiIvPjxyZWN0IHg9IjIyIiB5PSI0OCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjhmOWZhIiBzdHJva2U9IiNkZWUyZTYiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI0OCIgcng9IjI4IiByeT0iOCIgZmlsbD0iI2U4OGMyYyIvPjxyZWN0IHg9IjMwIiB5PSIxOCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZGVlMmU2Ii8+PHBhdGggZD0iTTUwIDE4aDExbDcgN3YtN2MtMy0zLTExLTMtMTEgMHoiIGZpbGw9IiNlODhjMmMiLz48cmVjdCB4PSIzNCIgeT0iMjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI2RlZTJlNiIvPjxyZWN0IHg9IjM0IiB5PSIzNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIiIHJ4PSIxIiBmaWxsPSIjZGVlMmU2Ii8+PHJlY3QgeD0iMzQiIHk9IjQwIiB3aWR0aD0iMTgiIGhlaWdodD0iMiIgcng9IjEiIGZpbGw9IiNkZWUyZTYiLz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkZWUyZTYiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjcyIiByeD0iMjgiIHJ5PSI4IiBmaWxsPSIjZjhmOWZhIiBzdHJva2U9IiNkZWUyZTYiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI2MCIgcng9IjI4IiByeT0iOCIgZmlsbD0iI2Y4ZjlmYSIgc3Ryb2tlPSIjZGVlMmU2Ii8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSIyOCIgcnk9IjgiIGZpbGw9IiNmOGY5ZmEiIHN0cm9rZT0iI2RlZTJlNiIvPjxyZWN0IHg9IjIyIiB5PSI0OCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiBmaWxsPSIjZjhmOWZhIiBzdHJva2U9IiNkZWUyZTYiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI0OCIgcng9IjI4IiByeT0iOCIgZmlsbD0iI2U4OGMyYyIvPjxyZWN0IHg9IjMwIiB5PSIxOCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZGVlMmU2Ii8+PHBhdGggZD0iTTUwIDE4aDExbDcgN3YtN2MtMy0zLTExLTMtMTEgMHoiIGZpbGw9IiNlODhjMmMiLz48cmVjdCB4PSIzNCIgeT0iMjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI2RlZTJlNiIvPjxyZWN0IHg9IjM0IiB5PSIzNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIiIHJ4PSIxIiBmaWxsPSIjZGVlMmU2Ii8+PHJlY3QgeD0iMzQiIHk9IjQwIiB3aWR0aD0iMTgiIGhlaWdodD0iMiIgcng9IjEiIGZpbGw9IiNkZWUyZTYiLz48L3N2Zz4=">
+<style>
+:root {
+  --primary: #ffffff;
+  --primary-light: #f1f3f5;
+  --accent: #e88c2c;
+  --accent-hover: #d67a1a;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --card-hover: #f8f9fa;
+  --text: #212529;
+  --text-muted: #6c757d;
+  --border: #dee2e6;
+  --success: #198754;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --info: #0d6efd;
+  --sidebar-width: 260px;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+.sidebar { position:fixed; left:0; top:0; width:var(--sidebar-width); height:100vh; background:var(--primary); border-right:1px solid var(--border); z-index:1000; display:flex; flex-direction:column; transition:transform .3s ease; overflow-y:auto; }
+.sidebar-header { padding:20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+.sidebar-logo { width:40px; height:40px; border-radius:10px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:20px; }
+.sidebar-brand h2 { font-size:16px; color:var(--text); }
+.sidebar-brand small { font-size:11px; color:var(--text-muted); }
+.sidebar-nav { flex:1; padding:16px 12px; }
+.nav-section { margin-bottom:20px; }
+.nav-section-title { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); padding:0 12px; margin-bottom:8px; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:10px; cursor:pointer; transition:all .2s; color:var(--text-muted); font-size:14px; font-weight:500; }
+.nav-item:hover { background:var(--card-hover); color:var(--text); }
+.nav-item.active { background:var(--accent); color:#fff; }
+.nav-item .icon { font-size:18px; width:24px; text-align:center; }
+.nav-item .badge { margin-left:auto; background:var(--accent); color:#fff; font-size:11px; padding:2px 8px; border-radius:10px; }
+.nav-item.active .badge { background:rgba(255,255,255,0.25); }
+.sidebar-footer { padding:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted); }
+.storage-bar { width:100%; height:6px; background:var(--border); border-radius:3px; margin-top:8px; overflow:hidden; }
+.storage-fill { height:100%; background:var(--accent); border-radius:3px; transition:width .3s; }
+.main-content { margin-left:var(--sidebar-width); min-height:100vh; transition:margin-left .3s; }
+.top-bar { position:sticky; top:0; background:var(--card); border-bottom:1px solid var(--border); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; z-index:100; gap:12px; box-shadow:0 1px 3px rgba(0,0,0,0.02); }
+.hamburger { display:none; background:none; border:none; color:var(--text); font-size:24px; cursor:pointer; padding:8px; border-radius:8px; }
+.top-bar-title { font-size:18px; font-weight:600; white-space:nowrap; color:var(--text); }
+.top-bar-actions { display:flex; gap:12px; align-items:center; }
+.btn { padding:10px 20px; border-radius:8px; border:none; cursor:pointer; font-size:14px; font-weight:500; transition:all .2s; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:var(--accent-hover); }
+.btn-secondary { background:var(--card); color:var(--text); border:1px solid var(--border); }
+.btn-secondary:hover { background:var(--card-hover); }
+.btn-sm { padding:6px 12px; font-size:12px; }
+.btn-icon { width:34px; height:34px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:var(--card); border:1px solid var(--border); color:var(--text); cursor:pointer; font-size:16px; }
+.btn-icon:hover { background:var(--card-hover); }
+.page-content { padding:24px; }
+.page { display:none; }
+.page.active { display:block; }
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+.stat-card { background:var(--card); border-radius:var(--radius); padding:20px; border:1px solid var(--border); box-shadow:var(--shadow); }
+.stat-card .stat-icon { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px; }
+.stat-card .stat-value { font-size:28px; font-weight:700; margin-bottom:4px; color:var(--text); }
+.stat-card .stat-label { font-size:13px; color:var(--text-muted); }
+.folder-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-bottom:24px; }
+.folder-card { background:var(--card); border-radius:var(--radius); padding:20px; border:1px solid var(--border); cursor:pointer; transition:all .2s; position:relative; box-shadow:var(--shadow); }
+.folder-card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.folder-card .folder-icon { font-size:36px; margin-bottom:12px; }
+.folder-card .folder-name { font-size:15px; font-weight:600; margin-bottom:6px; word-break:break-word; color:var(--text); }
+.folder-card .folder-meta { font-size:12px; color:var(--text-muted); }
+.folder-card .folder-actions { position:absolute; top:12px; right:12px; display:flex; gap:4px; opacity:0; transition:opacity .2s; }
+.folder-card:hover .folder-actions { opacity:1; }
+.doc-table { width:100%; border-collapse:collapse; background:var(--card); border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow); }
+.doc-table th { background:var(--primary-light); padding:12px 16px; text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); border-bottom:1px solid var(--border); }
+.doc-table td { padding:14px 16px; border-bottom:1px solid var(--border); font-size:14px; color:var(--text); }
+.doc-table tr:hover td { background:var(--card-hover); }
+.doc-name { font-weight:500; color:var(--text); }
+.doc-category-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.bento-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+.bento-card { background:var(--card); border-radius:var(--radius); padding:20px; border:1px solid var(--border); transition:all .2s; cursor:pointer; box-shadow:var(--shadow); }
+.bento-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.bento-card .bento-header { display:flex; justify-content:space-between; align-items:start; margin-bottom:12px; }
+.bento-card .bento-title { font-weight:600; font-size:15px; color:var(--text); }
+.bento-card .bento-cat { font-size:12px; color:var(--text-muted); margin-top:4px; }
+.bento-card .bento-footer { display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted); }
+.timeline { position:relative; padding-left:30px; }
+.timeline::before { content:''; position:absolute; left:10px; top:0; bottom:0; width:2px; background:var(--border); }
+.timeline-item { position:relative; margin-bottom:20px; padding:16px; background:var(--card); border-radius:var(--radius); border:1px solid var(--border); cursor:pointer; box-shadow:var(--shadow); }
+.timeline-item::before { content:''; position:absolute; left:-25px; top:20px; width:12px; height:12px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); }
+.timeline-date { font-size:12px; color:var(--text-muted); margin-bottom:6px; }
+.timeline-title { font-weight:600; color:var(--text); }
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.4); backdrop-filter:blur(4px); z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--card); border-radius:16px; padding:28px; width:100%; max-width:500px; max-height:90vh; overflow-y:auto; border:1px solid var(--border); box-shadow:0 10px 40px rgba(0,0,0,0.15); }
+.modal h3 { font-size:18px; margin-bottom:20px; display:flex; align-items:center; gap:10px; color:var(--text); }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:13px; color:var(--text-muted); margin-bottom:6px; font-weight:500; }
+.form-group input, .form-group select { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border); background:#ffffff; color:var(--text); font-size:14px; outline:none; transition:border-color .2s; }
+.form-group input:focus, .form-group select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,140,44,0.15); }
+.form-group select option { background:#ffffff; color:var(--text); }
+.form-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:24px; }
+.preview-modal { max-width:640px; padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.pv-head { display:flex; justify-content:space-between; align-items:flex-start; padding:20px 24px; border-bottom:1px solid var(--border); background:var(--card); }
+.pv-head h3 { margin:0; font-size:18px; color:var(--text); }
+.pv-meta { color:var(--text-muted); font-size:13px; margin-top:4px; }
+.pv-body { padding:28px 24px; text-align:center; overflow-y:auto; background:var(--bg); }
+.pv-badge { width:76px; height:76px; border-radius:18px; background:rgba(13,110,253,0.1); color:#0d6efd; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; margin:10px auto 18px; letter-spacing:.5px; }
+.pv-msg { font-size:15px; font-weight:600; margin-bottom:8px; color:var(--text); }
+.pv-note { font-size:13px; color:var(--text-muted); margin-bottom:22px; }
+.pv-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.pv-img { width:100%; max-height:60vh; object-fit:contain; border-radius:12px; background:#fff; border:1px solid var(--border); }
+.pv-iframe { width:100%; height:60vh; border:none; border-radius:12px; background:#fff; }
+.pv-text { white-space:pre-wrap; text-align:left; max-height:55vh; overflow:auto; background:#ffffff; padding:16px; border-radius:10px; font-size:13px; border:1px solid var(--border); color:var(--text); }
+.pin-screen { position:fixed; inset:0; background:var(--bg); z-index:5000; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; }
+.pin-screen.hidden { display:none; }
+.pin-logo { width:80px; height:80px; margin-bottom:20px; }
+.pin-title { font-size:22px; font-weight:700; margin-bottom:8px; color:var(--text); }
+.pin-subtitle { font-size:14px; color:var(--text-muted); margin-bottom:30px; }
+.pin-dots { display:flex; gap:12px; margin-bottom:30px; }
+.pin-dot { width:16px; height:16px; border-radius:50%; border:2px solid var(--border); transition:all .2s; }
+.pin-dot.filled { background:var(--accent); border-color:var(--accent); }
+.pin-dot.error { border-color:var(--danger); animation:shake .5s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.pin-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:280px; }
+.pin-btn { width:70px; height:70px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:22px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+.pin-btn:active { background:var(--card-hover); transform:scale(0.95); }
+.pin-btn.action { font-size:15px; background:transparent; border:none; box-shadow:none; color:var(--text-muted); }
+.sidebar-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.3); z-index:999; display:none; }
+.sidebar-overlay.show { display:block; }
+.toast-container { position:fixed; bottom:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
+.toast { padding:14px 20px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--text); font-size:14px; box-shadow:0 4px 20px rgba(0,0,0,0.15); animation:slideIn .3s ease; max-width:350px; }
+.toast.success { border-left:4px solid var(--success); }
+.toast.error { border-left:4px solid var(--danger); }
+.toast.warn { border-left:4px solid var(--warning); }
+@keyframes slideIn { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+.empty-state { text-align:center; padding:60px 20px; color:var(--text-muted); }
+.empty-state .empty-icon { font-size:60px; margin-bottom:16px; opacity:.5; }
+.empty-state h4 { font-size:18px; margin-bottom:8px; color:var(--text); }
+.view-toggle { display:flex; gap:4px; background:var(--primary-light); padding:4px; border-radius:8px; }
+.view-btn { padding:8px 14px; border-radius:6px; border:none; background:transparent; color:var(--text-muted); font-size:13px; cursor:pointer; }
+.view-btn.active { background:var(--accent); color:#fff; }
+.search-box { position:relative; max-width:260px; }
+.search-box input { width:100%; padding:10px 14px 10px 36px; border-radius:8px; border:1px solid var(--border); background:#ffffff; color:var(--text); font-size:14px; outline:none; }
+.search-box input:focus { border-color:var(--accent); }
+.search-box .search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:14px; }
+.drop-zone { border:2px dashed var(--border); border-radius:var(--radius); padding:36px; text-align:center; cursor:pointer; transition:all .2s; margin-bottom:16px; background:var(--card); }
+.drop-zone:hover, .drop-zone.dragover { border-color:var(--accent); background:rgba(232,140,44,0.04); }
+.drop-zone .drop-icon { font-size:40px; margin-bottom:12px; }
+.drop-zone p { color:var(--text-muted); font-size:14px; }
+@media (max-width:768px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+  .main-content { margin-left:0; }
+  .hamburger { display:flex; }
+  .page-content { padding:16px; }
+  .stats-grid, .folder-grid { grid-template-columns:repeat(2,1fr); }
+  .bento-grid { grid-template-columns:1fr; }
+  .top-bar { padding:12px 16px; }
+  .search-box { display:none; }
+  .doc-table th, .doc-table td { padding:10px 8px; font-size:12px; }
+  .modal { padding:20px; margin:10px; }
+  .preview-modal { padding:0; }
+  .pin-btn { width:60px; height:60px; font-size:20px; }
+}
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:#ced4da; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#adb5bd; }
+</style>
+</head>
+<body>
+
+<div class="pin-screen" id="pinScreen">
+  <svg class="pin-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" rx="22" fill="#ffffff" stroke="#dee2e6" stroke-width="2"/>
+    <ellipse cx="50" cy="72" rx="28" ry="8" fill="#f8f9fa" stroke="#dee2e6"/><ellipse cx="50" cy="60" rx="28" ry="8" fill="#f8f9fa" stroke="#dee2e6"/><ellipse cx="50" cy="48" rx="28" ry="8" fill="#f8f9fa" stroke="#dee2e6"/>
+    <rect x="22" y="48" width="56" height="24" fill="#f8f9fa" stroke="#dee2e6"/><ellipse cx="50" cy="48" rx="28" ry="8" fill="#e88c2c"/>
+    <rect x="30" y="18" width="32" height="36" rx="3" fill="#ffffff" stroke="#dee2e6"/>
+    <path d="M50 18h11l7 7v-7c-3-3-11-3-11 0z" fill="#e88c2c"/>
+    <rect x="34" y="28" width="20" height="2" rx="1" fill="#dee2e6"/><rect x="34" y="34" width="16" height="2" rx="1" fill="#dee2e6"/><rect x="34" y="40" width="18" height="2" rx="1" fill="#dee2e6"/>
+  </svg>
+  <h1 class="pin-title">Brankas Terkunci</h1>
+  <p class="pin-subtitle">Masukkan PIN untuk membuka (default: 1234)</p>
+  <div class="pin-dots" id="pinDots"></div>
+  <div class="pin-pad" id="pinPad">
+    <button class="pin-btn" data-num="1">1</button><button class="pin-btn" data-num="2">2</button><button class="pin-btn" data-num="3">3</button>
+    <button class="pin-btn" data-num="4">4</button><button class="pin-btn" data-num="5">5</button><button class="pin-btn" data-num="6">6</button>
+    <button class="pin-btn" data-num="7">7</button><button class="pin-btn" data-num="8">8</button><button class="pin-btn" data-num="9">9</button>
+    <button class="pin-btn action" data-num="clear">Hapus</button><button class="pin-btn" data-num="0">0</button><button class="pin-btn action" data-num="back">⌫</button>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">📁</div>
+    <div class="sidebar-brand"><h2>Arsipa</h2><small>Arsip Pribadi • PWA</small></div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">Menu Utama</div>
+      <div class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')"><span class="icon">📊</span> Dashboard</div>
+      <div class="nav-item" data-page="folders" onclick="switchPage('folders')"><span class="icon">📁</span> Folder <span class="badge" id="folderCount">0</span></div>
+      <div class="nav-item" data-page="documents" onclick="switchPage('documents')"><span class="icon">📄</span> Semua Dokumen <span class="badge" id="docCount">0</span></div>
+      <div class="nav-item" data-page="favorites" onclick="switchPage('favorites')"><span class="icon">⭐</span> Favorit</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Kategori</div>
+      <div id="sidebarCategories"></div>
+      <div class="nav-item" onclick="openModal('addCategoryModal')"><span class="icon">➕</span> Tambah Kategori</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Pengaturan</div>
+      <div class="nav-item" data-page="settings" onclick="switchPage('settings')"><span class="icon">⚙️</span> Pengaturan & Backup</div>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>💾 Penyimpanan</span><span id="storageText">0 MB / 15 GB</span></div>
+    <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
+    <div style="margin-top:12px;font-size:11px;color:var(--success)" id="storageModeLabel">● Mode: terdeteksi...</div>
+  </div>
+</nav>
+
+<div class="main-content">
+  <div class="top-bar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <span class="top-bar-title" id="pageTitle">Dashboard</span>
+    </div>
+    <div class="top-bar-actions">
+      <div class="search-box"><span class="search-icon">🔍</span><input type="text" placeholder="Cari dokumen..." id="searchInput" oninput="renderDocuments()"></div>
+      <button class="btn btn-primary" onclick="openModal('uploadModal')"><span>📤</span> Unggah</button>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(232,140,44,.12);color:var(--accent)">📄</div><div class="stat-value" id="statDocs">0</div><div class="stat-label">Total Dokumen</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(13,110,253,.12);color:var(--info)">💾</div><div class="stat-value" id="statStorage">0 MB</div><div class="stat-label">Kapasitas</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(220,53,69,.12);color:var(--danger)">⏰</div><div class="stat-value" id="statExpired">0</div><div class="stat-label">Kedaluwarsa</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(255,193,7,.15);color:#b8860b">⭐</div><div class="stat-value" id="statFav">0</div><div class="stat-label">Favorit</div></div>
+      </div>
+      <div class="folder-grid" id="dashboardFolders"></div>
+    </div>
+
+    <div class="page" id="page-folders">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h3>📁 Semua Folder</h3>
+        <button class="btn btn-primary" onclick="openModal('addFolderModal')">➕ Buat Folder</button>
+      </div>
+      <div class="folder-grid" id="foldersGrid"></div>
+      <div class="empty-state" id="foldersEmpty"><div class="empty-icon">📂</div><h4>Belum Ada Folder</h4><p>Buat folder untuk mengelompokkan dokumen Anda.</p></div>
+    </div>
+
+    <div class="page" id="page-documents">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <h3>📄 Semua Dokumen</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="table" onclick="setView('table')">Tabel</button>
+            <button class="view-btn" data-view="bento" onclick="setView('bento')">Bento</button>
+            <button class="view-btn" data-view="timeline" onclick="setView('timeline')">Timeline</button>
+          </div>
+          <select id="filterFolder" onchange="renderDocuments()" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px"><option value="">Semua Folder</option></select>
+        </div>
+      </div>
+      <div id="documentsContent"></div>
+    </div>
+
+    <div class="page" id="page-favorites">
+      <h3 style="margin-bottom:20px">⭐ Dokumen Favorit</h3>
+      <div id="favoritesContent"></div>
+      <div class="empty-state" id="favEmpty"><div class="empty-icon">⭐</div><h4>Belum Ada Favorit</h4><p>Tandai dokumen sebagai favorit untuk akses cepat.</p></div>
+    </div>
+
+    <div class="page" id="page-settings">
+      <h3 style="margin-bottom:24px">⚙️ Pengaturan & Backup</h3>
+      <div style="display:grid;gap:16px;max-width:600px">
+        <div class="stat-card"><h4 style="margin-bottom:8px;color:var(--text)">🔒 Auto-Lock Aktif (5 Menit)</h4><p style="font-size:13px;color:var(--text-muted)">Brankas terkunci otomatis setelah 5 menit tanpa aktivitas.</p></div>
+        <div class="stat-card"><h4 style="margin-bottom:8px;color:var(--text)">🔑 Ubah PIN Brankas</h4><p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Ganti PIN dengan PIN pribadi (4-6 digit).</p><button class="btn btn-secondary" onclick="openModal('changePinModal')">Ubah PIN</button></div>
+        <div class="stat-card"><h4 style="margin-bottom:8px;color:var(--text)">📦 Ekspor Data (Backup)</h4><p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Unduh semua dokumen & metadata.</p><button class="btn btn-primary" onclick="exportData()">⬇️ Unduh Backup</button></div>
+        <div class="stat-card"><h4 style="margin-bottom:8px;color:var(--text)">📥 Impor Data (Restore)</h4><p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Pulihkan data dari file backup. Data lama TIDAK dihapus.</p><input type="file" accept=".json" id="importFile" style="display:none" onchange="importData(event)"><button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Pilih File Backup</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="previewModal"><div class="modal preview-modal">
+  <div class="pv-head">
+    <div><h3 id="pvTitle">—</h3><p class="pv-meta" id="pvMeta">—</p></div>
+    <button class="btn-icon" onclick="closeModal('previewModal')">✕</button>
+  </div>
+  <div class="pv-body" id="pvBody"></div>
+</div></div>
+
+<div class="modal-overlay" id="uploadModal"><div class="modal">
+  <h3>📤 Unggah Dokumen Baru</h3>
+  <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+    <div class="drop-icon">📁</div><p>Lepaskan file di sini atau klik untuk memilih</p>
+  </div>
+  <input type="file" id="fileInput" multiple style="display:none" onchange="handleFileSelect(event)">
+  <div id="selectedFiles" style="margin-bottom:16px"></div>
+  <div class="form-group"><label>Nama Dokumen</label><input type="text" id="docName" placeholder="Nama dokumen..."></div>
+  <div class="form-group"><label>Folder</label><select id="docFolder"><option value="">Tanpa Folder</option></select></div>
+  <div class="form-group"><label>Kategori</label><select id="docCategory"><option value="">Pilih Kategori...</option></select></div>
+  <div class="form-group"><label>Tahun</label><input type="number" id="docYear" placeholder="2026" min="2000" max="2100"></div>
+  <div class="form-group"><label>Periode / Keterangan</label><input type="text" id="docPeriod" placeholder="Semester 1, 2026..."></div>
+  <div class="form-group"><label>Tanggal Kedaluwarsa (Opsional)</label><input type="date" id="docExpiry"></div>
+  <div class="form-actions"><button class="btn btn-secondary" onclick="closeModal('uploadModal')">Batal</button><button class="btn btn-primary" onclick="saveDocument()">💾 Simpan</button></div>
+</div></div>
+
+<div class="modal-overlay" id="massUploadModal"><div class="modal">
+  <h3>📦 Upload Massal</h3>
+  <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Anda akan mengunggah <strong id="massCount">0</strong> file.</p>
+  <div class="form-group"><label>Masukkan ke Folder</label><select id="massFolder"><option value="">Tanpa Folder</option></select></div>
+  <div class="form-group"><label>Pilih Kategori</label><select id="massCategory"><option value="">Pilih Kategori...</option></select></div>
+  <div class="form-group"><label>Tahun</label><input type="number" id="massYear" placeholder="2026" min="2000" max="2100"></div>
+  <div class="form-actions"><button class="btn btn-secondary" onclick="closeModal('massUploadModal')">Batal</button><button class="btn btn-primary" onclick="executeMassUpload()">📤 Upload</button></div>
+</div></div>
+
+<div class="modal-overlay" id="editModal"><div class="modal">
+  <h3>✏️ Edit Metadata</h3>
+  <input type="hidden" id="editDocId">
+  <div class="form-group"><label>Nama Dokumen</label><input type="text" id="editName"></div>
+  <div class="form-group"><label>Folder</label><select id="editFolder"><option value="">Tanpa Folder</option></select></div>
+  <div class="form-group"><label>Kategori</label><select id="editCategory"><option value="">Pilih Kategori...</option></select></div>
+  <div class="form-group"><label>Tahun</label><input type="number" id="editYear"></div>
+  <div class="form-group"><label>Periode</label><input type="text" id="editPeriod"></div>
+  <div class="form-group"><label>Tanggal Kedaluwarsa</label><input type="date" id="editExpiry"></div>
+  <div class="form-actions"><button class="btn btn-secondary" onclick="closeModal('editModal')">Batal</button><button class="btn btn-primary" onclick="updateDocument()">💾 Perbarui</button></div>
+</div></div>
+
+<div class="modal-overlay" id="addCategoryModal"><div class="modal">
+  <h3>🏷️ Tambah Kategori</h3>
+  <div class="form-group"><label>Nama Kategori</label><input type="text" id="catName" placeholder="Misal: Administrasi Sekolah"></div>
+  <div class="form-group"><label>Warna</label><select id="catColor">
+    <option value="#0d6efd">🔵 Biru</option><option value="#198754">🟢 Hijau</option><option value="#ffc107">🟡 Kuning</option>
+    <option value="#6f42c1">🟣 Ungu</option><option value="#dc3545">🔴 Merah</option><option value="#0dcaf0">🔵 Cyan</option>
+  </select></div>
+  <div class="form-actions"><button class="btn btn-secondary" onclick="closeModal('addCategoryModal')">Batal</button><button class="btn btn-primary" onclick="addCategory()">➕ Tambah</button></div>
+</div></div>
+
+<div class="modal-overlay" id="addFolderModal"><div class="modal">
+  <h3>📁 Buat Folder Baru</h3>
+  <div class="form-group"><label>Nama Folder</label><input type="text" id="folderName" placeholder="Misal: RPP & Modul Ajar 2026"></div>
+  <div class="form-group"><label>Deskripsi (Opsional)</label><input type="text" id="folderDesc" placeholder="Keterangan singkat..."></div>
+  <div class="form-group"><label>Warna Ikon</label><select id="folderColor">
+    <option value="#0d6efd">🔵 Biru</option><option value="#198754">🟢 Hijau</option><option value="#ffc107">🟡 Kuning</option>
+    <option value="#6f42c1">🟣 Ungu</option><option value="#dc3545">🔴 Merah</option><option value="#e88c2c">🟠 Oranye</option>
+  </select></div>
+  <div class="form-actions"><button class="btn btn-secondary" onclick="closeModal('addFolderModal')">Batal</button><button class="btn btn-primary" id="folderSubmitBtn" onclick="addFolder()">📁 Buat Folder</button></div>
+</div></div>
+
+<div class="modal-overlay" id="changePinModal"><div class="modal">
+  <h3>🔑 Ubah PIN</h3>
+  <div class="form-group"><label>PIN Lama</label><input type="password" id="oldPin" maxlength="6"></div>
+  <div class="form-group"><label>PIN Baru (4-6 digit)</label><input type="password" id="newPin" maxlength="6"></div>
+  <div class="form-group"><label>Konfirmasi PIN Baru</label><input type="password" id="confirmPin" maxlength="6"></div>
+  <div class="form-actions"><button class="btn btn-secondary" onclick="closeModal('changePinModal')">Batal</button><button class="btn btn-primary" onclick="changePin()">💾 Simpan PIN</button></div>
+</div></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+let db = null, storeMode = 'idb';
+const memData = { documents: [], folders: [], categories: [] };
+const memSeq = { documents: 0, folders: 0, categories: 0 };
+let safeKV = (() => { try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); return localStorage; } catch(e) { const m={}; return { getItem:k=>m[k]??null, setItem:(k,v)=>m[k]=v, removeItem:k=>delete m[k] }; } })();
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB tidak didukung'));
+    let req; try { req = indexedDB.open('ArsipaDB', 2); } catch(e) { return reject(e); }
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('documents')) d.createObjectStore('documents', { keyPath:'id', autoIncrement:true });
+      if (!d.objectStoreNames.contains('folders')) d.createObjectStore('folders', { keyPath:'id', autoIncrement:true });
+      if (!d.objectStoreNames.contains('categories')) d.createObjectStore('categories', { keyPath:'id', autoIncrement:true });
+    };
+    req.onsuccess = () => { db = req.result; resolve(); };
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error('DB diblokir'));
+  });
+}
+function idbAll(name){ return new Promise((res,rej)=>{ const r=db.transaction(name,'readonly').objectStore(name).getAll(); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+function idbPut(name,obj){ return new Promise((res,rej)=>{ const r=db.transaction(name,'readwrite').objectStore(name).put(obj); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+function idbDel(name,id){ return new Promise((res,rej)=>{ const r=db.transaction(name,'readwrite').objectStore(name).delete(id); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
+function lsLoad(name){ try { return JSON.parse(safeKV.getItem('arsipa_'+name)||'[]'); } catch(e){ return []; } }
+function lsSave(name,arr){ safeKV.setItem('arsipa_'+name, JSON.stringify(arr)); }
+
+async function storeAll(name){
+  if (storeMode==='idb'){ try { return await idbAll(name); } catch(e){ degrade(); } }
+  return JSON.parse(JSON.stringify(memData[name]));
+}
+async function storePut(name, obj){
+  if (storeMode==='idb'){ try { return await idbPut(name, obj); } catch(e){ degrade(); } }
+  if (!obj.id){ obj.id = ++memSeq[name]; } else { memSeq[name] = Math.max(memSeq[name], obj.id); }
+  const arr = memData[name]; const i = arr.findIndex(x=>x.id===obj.id);
+  if (i>=0) arr[i]=obj; else arr.push(obj);
+  if (storeMode==='ls'){ try { lsSave(name, arr); } catch(e){ showToast('⚠️ Penyimpanan browser penuh!','error'); } }
+  return obj.id;
+}
+async function storeDel(name, id){
+  if (storeMode==='idb'){ try { return await idbDel(name, id); } catch(e){ degrade(); } }
+  memData[name] = memData[name].filter(x=>x.id!==id);
+  if (storeMode==='ls') lsSave(name, memData[name]);
+}
+function degrade(){
+  if (storeMode==='idb'){
+    storeMode = 'ls';
+    try { safeKV.setItem('_t','1'); safeKV.removeItem('_t'); } catch(e){ storeMode='mem'; }
+    ['documents','folders','categories'].forEach(n=>{ if(storeMode==='ls'){ memData[n]=lsLoad(n); memSeq[n]=memData[n].reduce((m,x)=>Math.max(m,x.id||0),0);} });
+    showToast('⚠️ IndexedDB diblokir. Beralih ke mode cadangan.','warn');
+    updateModeLabel();
+  }
+}
+function updateModeLabel(){
+  const el=document.getElementById('storageModeLabel'); if(!el) return;
+  el.textContent = storeMode==='idb' ? '● Online • IndexedDB Aktif' : storeMode==='ls' ? '● Mode Cadangan (localStorage)' : '● Mode Sementara (memori)';
+  el.style.color = storeMode==='idb' ? 'var(--success)' : 'var(--warning)';
+}
+
+let documents=[], folders=[], categories=[];
+let currentView='table', currentFolderFilter='', locked=true, autoLockTimer=null, pinInput='', selectedFiles=[];
+
+function initPin(){ if(!safeKV.getItem('arsipa_pin')) safeKV.setItem('arsipa_pin','1234'); showPinScreen(); }
+function showPinScreen(){ locked=true; document.getElementById('pinScreen').classList.remove('hidden'); pinInput=''; updatePinDots(); }
+function updatePinDots(){ const d=document.getElementById('pinDots'); d.innerHTML=''; for(let i=0;i<4;i++){ const dot=document.createElement('div'); dot.className='pin-dot'+(i<pinInput.length?' filled':''); d.appendChild(dot);} }
+function handlePinInput(num){
+  if(num==='clear'){ pinInput=''; updatePinDots(); return; }
+  if(num==='back'){ pinInput=pinInput.slice(0,-1); updatePinDots(); return; }
+  if(pinInput.length>=6) return;
+  pinInput+=num; updatePinDots();
+  const saved=safeKV.getItem('arsipa_pin')||'1234';
+  if(pinInput.length>=4){
+    if(pinInput===saved){ unlockVault(); }
+    else { document.querySelectorAll('.pin-dot').forEach(d=>d.classList.add('error')); setTimeout(()=>{ document.querySelectorAll('.pin-dot').forEach(d=>d.classList.remove('error')); pinInput=''; updatePinDots(); },500); }
+  }
+}
+function unlockVault(){ locked=false; document.getElementById('pinScreen').classList.add('hidden'); startAutoLock(); showToast('🔓 Brankas terbuka!','success'); }
+function lockVault(){ showPinScreen(); clearTimeout(autoLockTimer); }
+function startAutoLock(){ clearTimeout(autoLockTimer); autoLockTimer=setTimeout(()=>{ if(!locked){ lockVault(); showToast('🔒 Brankas terkunci otomatis','error'); } },5*60*1000); }
+document.addEventListener('click',()=>{ if(!locked) startAutoLock(); });
+document.getElementById('pinPad').addEventListener('click',(e)=>{ const b=e.target.closest('.pin-btn'); if(b) handlePinInput(b.dataset.num); });
+
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('show'); }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
+function switchPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const ni=document.querySelector(`.nav-item[data-page="${page}"]`); if(ni) ni.classList.add('active');
+  const titles={dashboard:'Dashboard',folders:'Folder',documents:'Semua Dokumen',favorites:'Favorit',settings:'Pengaturan & Backup'};
+  document.getElementById('pageTitle').textContent=titles[page]||'Arsipa';
+  if(page!=='documents') currentFolderFilter='';
+  closeSidebar(); renderAll();
+}
+
+function renderAll(){ renderStats(); renderFolders(); renderDocuments(); renderFavorites(); renderSidebarCategories(); updateStorage(); populateFolderSelects(); populateCategorySelects(); }
+function renderStats(){
+  document.getElementById('statDocs').textContent=documents.length;
+  document.getElementById('statFav').textContent=documents.filter(d=>d.favorite).length;
+  const now=new Date();
+  document.getElementById('statExpired').textContent=documents.filter(d=>d.expiry&&new Date(d.expiry)<now).length;
+  document.getElementById('statStorage').textContent=formatSize(documents.reduce((s,d)=>s+(d.fileSize||0),0));
+  document.getElementById('docCount').textContent=documents.length;
+  document.getElementById('folderCount').textContent=folders.length;
+}
+function renderFolders(){
+  const grid=document.getElementById('foldersGrid'), empty=document.getElementById('foldersEmpty');
+  if(folders.length===0){ grid.innerHTML=''; empty.style.display='block'; } else {
+    empty.style.display='none';
+    grid.innerHTML=folders.map(f=>{
+      const dc=documents.filter(d=>d.folderId===f.id).length;
+      const ts=documents.filter(d=>d.folderId===f.id).reduce((s,d)=>s+(d.fileSize||0),0);
+      return `<div class="folder-card" onclick="openFolder(${f.id})">
+        <div class="folder-actions">
+          <button class="btn-icon" onclick="event.stopPropagation();editFolder(${f.id})">✏️</button>
+          <button class="btn-icon" onclick="event.stopPropagation();deleteFolder(${f.id})">🗑️</button>
+        </div>
+        <div class="folder-icon" style="color:${f.color||'#0d6efd'}">📁</div>
+        <div class="folder-name">${escapeHtml(f.name)}</div>
+        <div class="folder-meta">${dc} dokumen • ${formatSize(ts)}</div>
+        ${f.desc?`<div class="folder-meta" style="margin-top:4px;font-style:italic">${escapeHtml(f.desc)}</div>`:''}
+      </div>`;
+    }).join('');
+  }
+  const df=document.getElementById('dashboardFolders');
+  df.innerHTML=folders.length?`<h4 style="margin-bottom:12px;color:var(--text-muted)">📁 Folder Terbaru</h4>`+folders.slice(-3).reverse().map(f=>{
+    const dc=documents.filter(d=>d.folderId===f.id).length;
+    return `<div class="folder-card" onclick="openFolder(${f.id})"><div class="folder-icon" style="color:${f.color||'#0d6efd'}">📁</div><div class="folder-name">${escapeHtml(f.name)}</div><div class="folder-meta">${dc} dokumen</div></div>`;
+  }).join(''):'';
+}
+function renderDocuments(){
+  const c=document.getElementById('documentsContent');
+  let list=[...documents];
+  if(currentFolderFilter) list=list.filter(d=>d.folderId===parseInt(currentFolderFilter));
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  if(q) list=list.filter(d=>(d.name||'').toLowerCase().includes(q)||(d.category||'').toLowerCase().includes(q));
+  if(list.length===0){ c.innerHTML=`<div class="empty-state"><div class="empty-icon">📄</div><h4>Belum ada dokumen</h4><p>Klik Unggah atau seret file.</p></div>`; return; }
+  if(currentView==='table'){
+    c.innerHTML=`<div style="overflow-x:auto"><table class="doc-table"><thead><tr><th>Nama</th><th>Folder</th><th>Kategori</th><th>Tahun</th><th>Ukuran</th><th style="width:160px">Aksi</th></tr></thead><tbody>`+
+    list.map(d=>`<tr>
+      <td class="doc-name">${d.favorite?'⭐ ':''}${escapeHtml(d.name)}</td>
+      <td>${getFolderName(d.folderId)}</td>
+      <td><span class="doc-category-badge" style="background:${getCatColor(d.category)}22;color:${getCatColor(d.category)}">${escapeHtml(d.category||'—')}</span></td>
+      <td>${d.year||'—'}</td><td>${formatSize(d.fileSize)}</td>
+      <td style="white-space:nowrap">
+        <button class="btn-icon" onclick="openFile(${d.id})" title="Lihat">👁️</button>
+        <button class="btn-icon" onclick="shareFile(${d.id})" title="Bagikan/Simpan">📤</button>
+        <button class="btn-icon" onclick="editDoc(${d.id})" title="Edit">✏️</button>
+        <button class="btn-icon" onclick="deleteDoc(${d.id})" title="Hapus">🗑️</button>
+      </td></tr>`).join('')+`</tbody></table></div>`;
+  } else if(currentView==='bento'){
+    c.innerHTML=`<div class="bento-grid">`+list.map(d=>`<div class="bento-card" onclick="openFile(${d.id})">
+      <div class="bento-header"><div><div class="bento-title">${d.favorite?'⭐ ':''}${escapeHtml(d.name)}</div>
+      <div class="bento-cat">${getFolderName(d.folderId)} • ${escapeHtml(d.category||'')}</div></div>
+      <span style="font-size:20px">${getFileIcon(d.fileName)}</span></div>
+      <div class="bento-footer"><span>📅 ${d.year||'—'} • ${d.period||''}</span>
+      <button class="btn-icon" style="width:28px;height:28px;font-size:12px" onclick="event.stopPropagation();shareFile(${d.id})" title="Bagikan/Simpan">📤</button>
+      </div></div>`).join('')+`</div>`;
+  } else {
+    c.innerHTML=`<div class="timeline">`+list.sort((a,b)=>new Date(b.uploadedAt)-new Date(a.uploadedAt)).map(d=>`
+      <div class="timeline-item" onclick="openFile(${d.id})">
+        <div class="timeline-date">${d.uploadedAt?new Date(d.uploadedAt).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):''}</div>
+        <div class="timeline-title">${d.favorite?'⭐ ':''}${escapeHtml(d.name)}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;display:flex;justify-content:space-between;align-items:center">
+          <span>${getFolderName(d.folderId)} • ${escapeHtml(d.category||'')} • ${formatSize(d.fileSize)}</span>
+          <button class="btn-icon" style="width:28px;height:28px;font-size:12px" onclick="event.stopPropagation();shareFile(${d.id})" title="Bagikan/Simpan">📤</button>
+        </div>
+      </div>`).join('')+`</div>`;
+  }
+}
+function renderFavorites(){
+  const favs=documents.filter(d=>d.favorite), c=document.getElementById('favoritesContent'), e=document.getElementById('favEmpty');
+  if(favs.length===0){ c.innerHTML=''; e.style.display='block'; return; }
+  e.style.display='none';
+  c.innerHTML=`<div class="bento-grid">`+favs.map(d=>`<div class="bento-card" onclick="openFile(${d.id})">
+    <div class="bento-header"><div><div class="bento-title">⭐ ${escapeHtml(d.name)}</div>
+    <div class="bento-cat">${getFolderName(d.folderId)} • ${escapeHtml(d.category||'')}</div></div>
+    <span style="font-size:20px">${getFileIcon(d.fileName)}</span></div>
+    <div class="bento-footer"><span>📅 ${d.year||'—'}</span>
+    <button class="btn-icon" style="width:28px;height:28px;font-size:12px" onclick="event.stopPropagation();shareFile(${d.id})" title="Bagikan/Simpan">📤</button>
+    </div></div>`).join('')+`</div>`;
+}
+function renderSidebarCategories(){
+  document.getElementById('sidebarCategories').innerHTML=categories.map(cat=>`
+    <div class="nav-item" onclick="filterByCategory('${escapeHtml(cat.name)}')">
+      <span class="icon" style="color:${cat.color}">●</span> ${escapeHtml(cat.name)}
+      <span class="badge">${documents.filter(d=>d.category===cat.name).length}</span>
+    </div>`).join('');
+}
+function setView(v){ currentView=v; document.querySelectorAll('.view-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); renderDocuments(); }
+
+async function addFolder(){
+  const name=document.getElementById('folderName').value.trim();
+  if(!name){ showToast('Nama folder tidak boleh kosong!','error'); return; }
+  const f={ name, desc:document.getElementById('folderDesc').value.trim(), color:document.getElementById('folderColor').value, createdAt:new Date().toISOString() };
+  try { const id=await storePut('folders',f); f.id=id; folders.push(f);
+    closeModal('addFolderModal'); document.getElementById('folderName').value=''; document.getElementById('folderDesc').value='';
+    resetFolderBtn(); showToast('📁 Folder dibuat!','success'); renderAll();
+  } catch(e){ showToast('❌ Gagal membuat folder: '+e.message,'error'); }
+}
+function openFolder(id){ currentFolderFilter=id; switchPage('documents'); document.getElementById('filterFolder').value=id; renderDocuments(); }
+async function deleteFolder(id){
+  if(!confirm('Hapus folder ini? Dokumen di dalamnya TIDAK dihapus, hanya dipindah ke "Tanpa Folder".')) return;
+  await storeDel('folders',id); folders=folders.filter(f=>f.id!==id);
+  for(const d of documents){ if(d.folderId===id){ d.folderId=null; await storePut('documents',d); } }
+  showToast('📁 Folder dihapus','success'); renderAll();
+}
+function resetFolderBtn(){ const b=document.getElementById('folderSubmitBtn'); b.textContent='📁 Buat Folder'; b.onclick=addFolder; window._editingFolderId=null; }
+function editFolder(id){
+  const f=folders.find(x=>x.id===id); if(!f) return;
+  document.getElementById('folderName').value=f.name;
+  document.getElementById('folderDesc').value=f.desc||'';
+  document.getElementById('folderColor').value=f.color||'#0d6efd';
+  window._editingFolderId=id;
+  const b=document.getElementById('folderSubmitBtn'); b.textContent='💾 Simpan Perubahan';
+  b.onclick=async()=>{
+    const name=document.getElementById('folderName').value.trim();
+    if(!name){ showToast('Nama folder tidak boleh kosong!','error'); return; }
+    f.name=name; f.desc=document.getElementById('folderDesc').value.trim(); f.color=document.getElementById('folderColor').value;
+    await storePut('folders',f); closeModal('addFolderModal'); resetFolderBtn();
+    showToast('✏️ Folder diperbarui!','success'); renderAll();
+  };
+  openModal('addFolderModal');
+}
+
+function handleFileSelect(ev){
+  const files=Array.from(ev.target.files||[]);
+  ev.target.value='';
+  if(files.length===0) return;
+  selectedFiles=files;
+  if(files.length>1){
+    document.getElementById('massCount').textContent=files.length;
+    closeModal('uploadModal'); openModal('massUploadModal');
+  } else {
+    document.getElementById('docName').value=files[0].name.replace(/\.[^.]+$/,'');
+    document.getElementById('selectedFiles').innerHTML=`<div style="padding:10px;background:var(--primary-light);border-radius:8px;font-size:13px;color:var(--text)">📎 ${escapeHtml(files[0].name)} (${formatSize(files[0].size)})</div>`;
+  }
+}
+const dz=document.getElementById('dropZone');
+dz.addEventListener('dragover',e=>{ e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave',()=>dz.classList.remove('dragover'));
+dz.addEventListener('drop',e=>{
+  e.preventDefault(); dz.classList.remove('dragover');
+  handleFileSelect({ target:{ files:e.dataTransfer.files, value:'' } });
+});
+function readFileAsDataURL(file){
+  return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=()=>reject(new Error('Gagal membaca file')); r.readAsDataURL(file); });
+}
+async function saveDocument(){
+  if(selectedFiles.length===0){ showToast('⚠️ Pilih file terlebih dahulu!','error'); return; }
+  const btn=document.querySelector('#uploadModal .btn-primary'); const old=btn.innerHTML; btn.innerHTML='⏳ Menyimpan...'; btn.disabled=true;
+  try {
+    const file=selectedFiles[0];
+    const dataUrl=await readFileAsDataURL(file);
+    const fv=document.getElementById('docFolder').value;
+    const doc={ name:document.getElementById('docName').value||file.name, fileName:file.name, fileType:file.type, fileSize:file.size,
+      fileData:dataUrl, folderId:fv?parseInt(fv):null, category:document.getElementById('docCategory').value,
+      year:document.getElementById('docYear').value, period:document.getElementById('docPeriod').value,
+      expiry:document.getElementById('docExpiry').value, favorite:false, uploadedAt:new Date().toISOString() };
+    const id=await storePut('documents',doc); doc.id=id; documents.push(doc);
+    closeModal('uploadModal'); resetUploadForm();
+    currentFolderFilter=''; const ff=document.getElementById('filterFolder'); if(ff) ff.value='';
+    showToast('📄 Dokumen berhasil disimpan!','success');
+    switchPage('documents');
+  } catch(err){ console.error(err); showToast('❌ Gagal menyimpan: '+(err.name==='QuotaExceededError'?'Penyimpanan Penuh!':err.message),'error'); }
+  finally { btn.innerHTML=old; btn.disabled=false; }
+}
+async function executeMassUpload(){
+  if(selectedFiles.length===0){ showToast('⚠️ Tidak ada file!','error'); return; }
+  const btn=document.querySelector('#massUploadModal .btn-primary'); const old=btn.innerHTML; btn.innerHTML='⏳ Mengunggah...'; btn.disabled=true;
+  try {
+    const fv=document.getElementById('massFolder').value;
+    const folderId=fv?parseInt(fv):null, category=document.getElementById('massCategory').value, year=document.getElementById('massYear').value;
+    let count=0;
+    for(const file of selectedFiles){
+      const dataUrl=await readFileAsDataURL(file);
+      const doc={ name:file.name.replace(/\.[^.]+$/,''), fileName:file.name, fileType:file.type, fileSize:file.size, fileData:dataUrl,
+        folderId, category, year, period:'', expiry:'', favorite:false, uploadedAt:new Date().toISOString() };
+      const id=await storePut('documents',doc); doc.id=id; documents.push(doc); count++;
+    }
+    closeModal('massUploadModal'); selectedFiles=[];
+    currentFolderFilter=''; const ff=document.getElementById('filterFolder'); if(ff) ff.value='';
+    showToast(`📦 ${count} file berhasil diupload!`,'success');
+    switchPage('documents');
+  } catch(err){ console.error(err); showToast('❌ Gagal upload: '+(err.name==='QuotaExceededError'?'Penyimpanan Penuh!':err.message),'error'); }
+  finally { btn.innerHTML=old; btn.disabled=false; }
+}
+function resetUploadForm(){
+  selectedFiles=[];
+  ['docName','docYear','docPeriod','docExpiry','docFolder'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('selectedFiles').innerHTML='';
+}
+async function deleteDoc(id){ if(!confirm('Hapus dokumen ini?')) return; await storeDel('documents',id); documents=documents.filter(d=>d.id!==id); showToast('🗑️ Dokumen dihapus','success'); renderAll(); }
+async function toggleFav(id){ const d=documents.find(x=>x.id===id); if(d){ d.favorite=!d.favorite; await storePut('documents',d); renderAll(); } }
+
+function openFile(id){
+  const d=documents.find(x=>x.id===id);
+  if(!d){ showToast('❌ Dokumen tidak ditemukan!','error'); return; }
+  document.getElementById('pvTitle').textContent=d.name;
+  document.getElementById('pvMeta').textContent=[d.category,d.period,formatSize(d.fileSize)].filter(Boolean).join(' • ');
+  const body=document.getElementById('pvBody'); body.innerHTML='';
+  const ext=(d.fileName||'').split('.').pop().toLowerCase();
+  const isImg=['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext);
+  const isPdf=ext==='pdf';
+  const isTxt=['txt','csv','md','json'].includes(ext);
+  if(isImg){
+    body.innerHTML=`<img class="pv-img" src="${d.fileData}" alt="">`;
+  } else if(isPdf){
+    body.innerHTML=`<iframe class="pv-iframe" src="${d.fileData}"></iframe>`;
+  } else if(isTxt){
+    let txt=''; try{ txt=atob(d.fileData.split(',')[1]); }catch(e){ txt='(isi file tidak dapat dibaca)'; }
+    body.innerHTML=`<div class="pv-text">${escapeHtml(txt)}</div>`;
+  } else {
+    body.innerHTML=`<div class="pv-badge">${escapeHtml(ext||'FILE')}</div>
+      <p class="pv-msg">Pratinjau langsung tidak tersedia untuk format .${escapeHtml(ext)}</p>
+      <p class="pv-note">File tersimpan aman di brankas lokal. Silakan bagikan atau unduh untuk membukanya.</p>`;
+  }
+  const actions=document.createElement('div'); actions.className='pv-actions';
+  const sh=document.createElement('button'); sh.className='btn btn-primary'; sh.innerHTML='📤 Bagikan / Simpan'; sh.onclick=()=>shareFile(id);
+  actions.appendChild(sh);
+  const dl=document.createElement('button'); dl.className='btn btn-secondary'; dl.innerHTML='⬇️ Unduh Saja'; dl.onclick=()=>downloadFile(id);
+  actions.appendChild(dl);
+  if(isImg||isPdf){
+    const op=document.createElement('button'); op.className='btn btn-secondary'; op.innerHTML='🔗 Buka di Tab Baru';
+    op.onclick=()=>{ const w=window.open(d.fileData,'_blank'); if(!w) showToast('⚠️ Tab baru diblokir. Gunakan Bagikan.','warn'); };
+    actions.appendChild(op);
+  }
+  body.appendChild(actions);
+  openModal('previewModal');
+}
+
+async function shareFile(id){
+  const d=documents.find(x=>x.id===id);
+  if(!d||!d.fileData){ showToast('❌ File tidak ditemukan!','error'); return; }
+  try{
+    const blob=dataURLtoBlob(d.fileData);
+    const file=new File([blob], d.fileName||d.name, {type: d.fileType||'application/octet-stream'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title: d.name, text: 'Arsipa: '+d.name});
+      showToast('📤 File dibagikan. Pilih "Simpan ke Files" / Drive','success');
+    } else {
+      showToast('⚠️ Share tidak didukung. Menggunakan unduhan biasa...','warn');
+      downloadFile(id);
+    }
+  }catch(err){
+    if(err.name!=='AbortError') showToast('❌ Gagal: '+err.message,'error');
+  }
+}
+
+function downloadFile(id){
+  const d=documents.find(x=>x.id===id);
+  if(!d||!d.fileData){ showToast('❌ File tidak ditemukan!','error'); return; }
+  try{
+    const blob=dataURLtoBlob(d.fileData);
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download=d.fileName||d.name; a.rel='noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); },3000);
+    showToast('⬇️ File diunduh. Cek chrome://downloads','success');
+  }catch(e){ showToast('❌ Gagal mengunduh: '+e.message,'error'); }
+}
+
+function editDoc(id){
+  const d=documents.find(x=>x.id===id); if(!d) return;
+  populateFolderSelects(); populateCategorySelects();
+  document.getElementById('editDocId').value=id;
+  document.getElementById('editName').value=d.name;
+  document.getElementById('editFolder').value=d.folderId||'';
+  document.getElementById('editCategory').value=d.category||'';
+  document.getElementById('editYear').value=d.year||'';
+  document.getElementById('editPeriod').value=d.period||'';
+  document.getElementById('editExpiry').value=d.expiry||'';
+  openModal('editModal');
+}
+async function updateDocument(){
+  const id=parseInt(document.getElementById('editDocId').value);
+  const d=documents.find(x=>x.id===id); if(!d) return;
+  d.name=document.getElementById('editName').value;
+  d.folderId=document.getElementById('editFolder').value?parseInt(document.getElementById('editFolder').value):null;
+  d.category=document.getElementById('editCategory').value;
+  d.year=document.getElementById('editYear').value;
+  d.period=document.getElementById('editPeriod').value;
+  d.expiry=document.getElementById('editExpiry').value;
+  await storePut('documents',d); closeModal('editModal');
+  showToast('✏️ Dokumen diperbarui!','success'); renderAll();
+}
+
+async function addCategory(){
+  const name=document.getElementById('catName').value.trim();
+  if(!name){ showToast('Nama kategori tidak boleh kosong!','error'); return; }
+  const cat={ name, color:document.getElementById('catColor').value };
+  try { const id=await storePut('categories',cat); cat.id=id; categories.push(cat);
+    closeModal('addCategoryModal'); document.getElementById('catName').value='';
+    showToast('🏷️ Kategori ditambahkan!','success'); renderAll();
+  } catch(e){ showToast('❌ Gagal menambah kategori!','error'); }
+}
+function filterByCategory(name){ document.getElementById('searchInput').value=name; switchPage('documents'); document.getElementById('searchInput').value=name; renderDocuments(); }
+
+async function exportData(){
+  showToast('📦 Mempersiapkan backup...','success');
+  const data={ version:2, exportedAt:new Date().toISOString(), folders, categories,
+    documents:documents.map(d=>({ id:d.id,name:d.name,fileName:d.fileName,fileType:d.fileType,fileSize:d.fileSize,fileData:d.fileData,folderId:d.folderId,category:d.category,year:d.year,period:d.period,expiry:d.expiry,favorite:d.favorite,uploadedAt:d.uploadedAt })) };
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download=`arsipa-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+  URL.revokeObjectURL(url); showToast('✅ Backup berhasil diunduh!','success');
+}
+function importData(ev){
+  const file=ev.target.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=async(e)=>{
+    try {
+      const data=JSON.parse(e.target.result);
+      if(!data.documents) { showToast('❌ Format backup tidak dikenali!','error'); return; }
+      if(!confirm(`Restore ${data.documents.length} dokumen, ${data.folders?.length||0} folder, ${data.categories?.length||0} kategori?\nData lama TIDAK dihapus.`)) return;
+      for(const f of (data.folders||[])){ delete f.id; const id=await storePut('folders',f); f.id=id; folders.push(f); }
+      for(const c of (data.categories||[])){ delete c.id; const id=await storePut('categories',c); c.id=id; categories.push(c); }
+      for(const d of data.documents){ delete d.id; const id=await storePut('documents',d); d.id=id; documents.push(d); }
+      showToast(`✅ ${data.documents.length} dokumen berhasil di-restore!`,'success'); renderAll();
+    } catch(err){ showToast('❌ Gagal membaca file backup!','error'); }
+  };
+  r.readAsText(file); ev.target.value='';
+}
+async function changePin(){
+  const old=document.getElementById('oldPin').value, np=document.getElementById('newPin').value, cf=document.getElementById('confirmPin').value;
+  const saved=safeKV.getItem('arsipa_pin')||'1234';
+  if(old!==saved){ showToast('❌ PIN lama salah!','error'); return; }
+  if(np.length<4||np.length>6){ showToast('❌ PIN baru harus 4-6 digit!','error'); return; }
+  if(np!==cf){ showToast('❌ Konfirmasi tidak cocok!','error'); return; }
+  safeKV.setItem('arsipa_pin',np); closeModal('changePinModal');
+  ['oldPin','newPin','confirmPin'].forEach(i=>document.getElementById(i).value='');
+  showToast('🔑 PIN berhasil diubah!','success');
+}
+
+function formatSize(b){ if(!b) return '0 KB'; const mb=b/(1024*1024); if(mb<1) return (b/1024).toFixed(0)+' KB'; if(mb<1024) return mb.toFixed(1)+' MB'; return (mb/1024).toFixed(2)+' GB'; }
+function updateStorage(){ const t=documents.reduce((s,d)=>s+(d.fileSize||0),0); const max=15*1024*1024*1024; document.getElementById('storageFill').style.width=Math.min(t/max*100,100)+'%'; document.getElementById('storageText').textContent=formatSize(t)+' / 15 GB'; }
+function getFolderName(id){ if(!id) return '—'; const f=folders.find(x=>x.id===id); return f?f.name:'—'; }
+function getCatColor(n){ const c=categories.find(x=>x.name===n); return c?c.color:'#6c757d'; }
+function getFileIcon(fn){ if(!fn) return '📄'; const e=fn.split('.').pop().toLowerCase(); const m={pdf:'📕',doc:'📘',docx:'📘',xls:'📗',xlsx:'📗',ppt:'📙',pptx:'📙',jpg:'🖼️',jpeg:'🖼️',png:'🖼️',gif:'🖼️',txt:'📃',zip:'📦',mp4:'🎬',mp3:'🎵'}; return m[e]||'📄'; }
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function dataURLtoBlob(u){ const a=u.split(','),m=(a[0].match(/:(.*?);/)||[,'application/octet-stream'])[1],b=atob(a[1]); let n=b.length; const u8=new Uint8Array(n); while(n--) u8[n]=b.charCodeAt(n); return new Blob([u8],{type:m}); }
+function showToast(msg,type='success'){ const t=document.createElement('div'); t.className='toast '+type; t.innerHTML=msg; document.getElementById('toastContainer').appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300); },3500); }
+function openModal(id){ document.getElementById(id).classList.add('show'); if(id!=='previewModal'){ populateFolderSelects(); populateCategorySelects(); } }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); if(id==='addFolderModal') resetFolderBtn(); }
+function populateFolderSelects(){
+  ['docFolder','massFolder','editFolder','filterFolder'].forEach(sid=>{
+    const el=document.getElementById(sid); if(!el) return; const cur=el.value; const isF=sid==='filterFolder';
+    el.innerHTML=`<option value="">${isF?'Semua Folder':'Tanpa Folder'}</option>`+folders.map(f=>`<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join('');
+    if(cur) el.value=cur;
+  });
+}
+function populateCategorySelects(){
+  ['docCategory','massCategory','editCategory'].forEach(sid=>{
+    const el=document.getElementById(sid); if(!el) return; const cur=el.value;
+    el.innerHTML='<option value="">Pilih Kategori...</option>'+categories.map(c=>`<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+    if(cur) el.value=cur;
+  });
+}
+
+async function init(){
+  try { await openIDB(); storeMode='idb'; }
+  catch(e){ storeMode='ls'; try { safeKV.setItem('_t','1'); safeKV.removeItem('_t'); } catch(e2){ storeMode='mem'; } }
+  updateModeLabel();
+  documents=await storeAll('documents');
+  folders=await storeAll('folders');
+  categories=await storeAll('categories');
+  if(categories.length===0){
+    const defs=[{name:'Administrasi',color:'#0d6efd'},{name:'Sertifikat',color:'#198754'},{name:'Keuangan',color:'#ffc107'},{name:'Pribadi',color:'#6f42c1'},{name:'Penting',color:'#dc3545'}];
+    for(const c of defs){ const id=await storePut('categories',c); c.id=id; categories.push(c); }
+  }
+  initPin(); renderAll();
+}
+init();
+</script>
+</body>
+</html>
